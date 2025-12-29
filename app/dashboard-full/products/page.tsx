@@ -19,18 +19,39 @@ export default function OrderItemPage() {
       }
     >
       <AppSidebar variant="inset" />
+
       <SidebarInset>
         <SiteHeader />
-        <div className="flex flex-1 flex-col">
-          <div className="@container/main flex flex-1 flex-col gap-2">
-            <div className="flex flex-col gap-4 py-4 md:gap-6 md:py-6 px-4 lg:px-6">
-              <h1 className="text-2xl font-semibold tracking-tight">Daftar Order Item</h1>
-              <p className="text-muted-foreground">
-                Berikut adalah daftar order item yang diambil dari API Laravel.
-              </p>
 
-              <div className="border rounded-lg p-4 bg-muted">
-                <OrderItemList />
+        {/* Background */}
+        <div
+          className="flex flex-1 flex-col relative min-h-screen"
+          style={{
+            backgroundImage: "url('/images/bg.png')", // samakan dengan page lain
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+            backgroundRepeat: "no-repeat",
+            backgroundAttachment: "fixed",
+          }}
+        >
+          {/* Overlay gelap */}
+          <div className="absolute inset-0 bg-black/40 dark:bg-black/60" />
+
+          {/* Konten utama */}
+          <div className="relative z-10 flex flex-1 flex-col">
+            <div className="@container/main flex flex-1 flex-col gap-2">
+              <div className="flex flex-col gap-4 py-6 md:gap-6 md:py-8 px-4 lg:px-6">
+                <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-white drop-shadow-lg">
+                  Daftar product
+                </h1>
+                <p className="text-gray-200 text-base max-w-2xl">
+                  Berikut adalah daftar order item yang diambil dari API Laravel.
+                </p>
+
+                {/* Card daftar item */}
+                <div className="border border-gray-200/50 rounded-xl p-6 bg-white/95 dark:bg-gray-900/90 backdrop-blur-md shadow-xl">
+                  <OrderItemList />
+                </div>
               </div>
             </div>
           </div>

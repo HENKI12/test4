@@ -1,4 +1,5 @@
 "use client"
+
 import { useEffect, useState } from "react"
 import {
   IconDotsVertical,
@@ -22,7 +23,6 @@ import {
 } from "@/components/ui/sidebar"
 import { toast } from "sonner"
 import { useRouter } from "next/navigation"
-import { logout } from "@/lib/api"
 
 export function NavUser() {
   const { isMobile } = useSidebar()
@@ -30,40 +30,28 @@ export function NavUser() {
   const [user, setUser] = useState<{
     name: string
     email: string
-    id: string
     avatar?: string
   } | null>(null)
 
   useEffect(() => {
-    const token = localStorage.getItem("token")
-    if (!token) {
-      toast.error("Anda belum login!")
-      router.push("/login-new")
-      return
-    }
-
     const storedUser = localStorage.getItem("user")
     if (storedUser) {
       setUser(JSON.parse(storedUser))
     } else {
+      // fallback dummy user
       setUser({
         name: "Asrul Abdullah",
         email: "asrul@example.com",
-        id: "xxxx",
       })
     }
   }, [])
 
   const handleLogout = async () => {
     try {
-      const token = localStorage.getItem("token")
-      await logout(token)
-      toast.error("Logout berhasil")
-      setTimeout(() => {
-        router.push("/login-new")
-      }, 1000)
       localStorage.removeItem("token")
       localStorage.removeItem("user")
+      toast.success("Logout berhasil")
+      setTimeout(() => router.push("/login-new"), 800)
     } catch {
       toast.error("Gagal logout")
     }
@@ -78,45 +66,54 @@ export function NavUser() {
           <DropdownMenuTrigger asChild>
             <SidebarMenuButton
               size="lg"
-              className="bg-[#800000] text-white hover:bg-[#992222] rounded-md"
+              className="w-full data-[state=open]:bg-gray-200 dark:data-[state=open]:bg-gray-800 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-900 transition-colors"
             >
               <Avatar className="h-8 w-8 rounded-lg">
-                <AvatarImage src={user?.avatar ?? ""} alt={user?.name ?? "User"} />
-                <AvatarFallback className="rounded-lg">
-                  {user?.name?.slice(0, 2).toUpperCase() ?? "CN"}
+                <AvatarImage src={user.avatar} alt={user.name} />
+                <AvatarFallback className="rounded-lg bg-gray-200 dark:bg-gray-800">
+                  {user.name.slice(0, 2).toUpperCase()}
                 </AvatarFallback>
               </Avatar>
               <div className="grid flex-1 text-left text-sm leading-tight">
-                <span className="truncate font-medium">{user?.name ?? "Guest"}</span>
-                <span className="text-white/80 truncate text-xs">{user?.email ?? "-"}</span>
+                <span className="truncate font-semibold text-gray-900 dark:text-gray-100">
+                  {user.name}
+                </span>
+                <span className="truncate text-xs text-gray-500 dark:text-gray-400">
+                  {user.email}
+                </span>
               </div>
-              <IconDotsVertical className="ml-auto size-4 text-white" />
+              <IconDotsVertical className="ml-auto size-4 text-gray-600 dark:text-gray-400" />
             </SidebarMenuButton>
           </DropdownMenuTrigger>
+
           <DropdownMenuContent
-            className="min-w-56 rounded-lg border-none bg-white text-[#800000]"
-            side={isMobile ? "bottom" : "right"}
+            className="w-56 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-black shadow-lg"
+            side={isMobile ? "top" : "right"}
             align="end"
-            sideOffset={4}
+            sideOffset={8}
           >
-            <DropdownMenuLabel className="p-0 font-normal">
-              <div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
+            <DropdownMenuLabel className="font-normal">
+              <div className="flex items-center gap-3 p-2">
                 <Avatar className="h-8 w-8 rounded-lg">
-                  <AvatarImage src={user.avatar} alt={user.name} />
-                  <AvatarFallback className="rounded-lg">CN</AvatarFallback>
+                  <AvatarImage src={user.avatar} />
+                  <AvatarFallback className="rounded-lg bg-gray-200 dark:bg-gray-800">
+                    {user.name.slice(0, 2).toUpperCase()}
+                  </AvatarFallback>
                 </Avatar>
-                <div className="grid flex-1 text-left text-sm leading-tight">
-                  <span className="truncate font-medium">{user.name}</span>
-                  <span className="text-muted-foreground truncate text-xs">{user.email}</span>
+                <div className="grid text-sm">
+                  <span className="font-medium text-gray-900 dark:text-gray-100">{user.name}</span>
+                  <span className="text-gray-500 dark:text-gray-400">{user.email}</span>
                 </div>
               </div>
             </DropdownMenuLabel>
-            <DropdownMenuSeparator />
+
+            <DropdownMenuSeparator className="bg-gray-200 dark:bg-gray-700" />
+
             <DropdownMenuItem
               onClick={handleLogout}
-              className="text-red-600 hover:bg-red-100 cursor-pointer"
+              className="text-red-600 focus:bg-red-50 dark:focus:bg-red-950/30 cursor-pointer"
             >
-              <IconLogout className="mr-2" />
+              <IconLogout className="mr-2 size-4" />
               Logout
             </DropdownMenuItem>
           </DropdownMenuContent>

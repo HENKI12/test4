@@ -109,46 +109,36 @@ export default function CategoriesList() {
   };
 
   const handleUpdate = async (data: Category) => {
-    const error = validateCategoryData(data, true);
-    if (error) {
-      toast.error(error, {
-        duration: 3000,
-        style: { background: "#fef2f2", color: "#dc2626" },
-      });
-      return;
-    }
+  const error = validateCategoryData(data, true);
+  if (error) {
+    toast.error(error);
+    return;
+  }
 
-    try {
-      const response = await updateCategory(data.category_id, {
-        name: data.name,
-        description: data.description,
-      });
+  try {
+    const response = await updateCategory(data.category_id, {
+      name: data.name,
+      description: data.description,
+    });
 
-      const safeCategory = {
-        category_id: data.category_id,
-        name: response.name || data.name,
-        description: response.description || data.description,
-      };
+    const safeCategory = {
+      category_id: data.category_id,
+      name: response.name || data.name,
+      description: response.description || data.description,
+    };
 
-      if (!safeCategory.category_id || !safeCategory.name) {
-        throw new Error("Data kategori tidak lengkap setelah fallback");
-      }
+    setCategories((prev) =>
+      prev.map((c) =>
+        c.category_id === safeCategory.category_id ? safeCategory : c
+      )
+    );
 
-      setCategories((prev) =>
-        prev.map((c) => (c.category_id === safeCategory.category_id ? safeCategory : c))
-      );
-      toast.success("Kategori berhasil diperbarui", {
-        duration: 3000,
-        style: { background: "#ecfdf5", color: "#059669" },
-      });
-    } catch (err: any) {
-      toast.error(err.message || "Gagal memperbarui kategori", {
-        duration: 3000,
-        style: { background: "#fef2f2", color: "#dc2626" },
-      });
-      console.error("Gagal memperbarui kategori:", err);
-    }
-  };
+    toast.success("Kategori berhasil diperbarui");
+  } catch (err: any) {
+    toast.error(err.message || "Gagal memperbarui kategori");
+  }
+};
+
 
   const handleCreate = async (data: Category) => {
     const error = validateCategoryData(data);

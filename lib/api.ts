@@ -104,7 +104,8 @@ export const updateCustomer = (
   customer_id: string,
   data: Partial<CustomerData>
 ) =>
-  api.patch(`/customers/${customer_id}`, data).then((res) => res.data);
+  api.patch(`/customers/${customer_id}`, data).then(res => res.data);
+
 
 export const deleteCustomer = (customer_id: string) =>
   api.delete(`/customers/${customer_id}`).then((res) => res.data);
@@ -120,12 +121,20 @@ export const createCategory = (data: {
   description?: string;
 }) => api.post("/categories", data).then((res) => res.data);
 
+// UPDATE ✅ (FIXED)
 export const updateCategory = (
   category_id: string,
   data: { name?: string; description?: string }
-) =>
-  api.patch(`/categories/${category_id}`, data).then((res) => res.data);
+) => {
+  const fd = new FormData();
+  fd.append("_method", "PATCH");
 
+  if (data.name) fd.append("name", data.name);
+  if (data.description) fd.append("description", data.description);
+
+  return api.post(`/categories/${category_id}`, fd)
+    .then(res => res.data);
+};
 export const deleteCategory = (category_id: string) =>
   api.delete(`/categories/${category_id}`).then((res) => res.data);
 
@@ -145,7 +154,11 @@ export const createProduct = (fd: FormData) =>
   api.post("/products", fd).then((res) => res.data);
 
 export const updateProduct = (id: string, fd: FormData) =>
-  api.post(`/products/${id}?_method=PATCH`, fd).then((res) => res.data);
+  api.post(`/products/${id}`, fd, {
+    headers: {
+      "Content-Type": "multipart/form-data",
+    },
+  }).then((res) => res.data);
 
 export const deleteProduct = (id: string) =>
   api.delete(`/products/${id}`).then((res) => res.data);

@@ -25,45 +25,45 @@ export function NavMain({
 
   return (
     <SidebarGroup>
-      <SidebarGroupContent className="flex flex-col gap-2 bg-white text-[#800000] p-2 h-full">
+      <SidebarGroupContent className="flex flex-col gap-1 py-2">
         <SidebarMenu>
-          <SidebarMenuItem className="flex items-center gap-2">
+          {/* Dashboard Item (Quick Create Style) */}
+          <SidebarMenuItem>
             <SidebarMenuButton
-              tooltip="Quick Create"
-              className={clsx(
-                "min-w-8 duration-200 ease-linear rounded-md",
-                pathname === "/dashboard-full"
-                  ? "bg-[#A52A2A] text-white font-semibold"
-                  : "hover:bg-[#A52A2A]/80 hover:text-white text-[#800000]"
-              )}
+              tooltip="Dashboard"
               asChild
+              className={clsx(
+                "w-full justify-start gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors",
+                pathname === "/dashboard-full" || pathname.startsWith("/dashboard-full/")
+                  ? "bg-gray-900 text-white dark:bg-gray-100 dark:text-gray-900"
+                  : "text-gray-700 hover:bg-gray-200 dark:text-gray-300 dark:hover:bg-gray-800"
+              )}
             >
               <Link href="/dashboard-full">
-                <IconCirclePlusFilled className="size-5" />
+                <IconCirclePlusFilled className="size-5 shrink-0" />
                 <span>Dashboard</span>
               </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>
-        </SidebarMenu>
 
-        <SidebarMenu>
+          {/* Menu Items Utama */}
           {items.map((item) => {
-            const isActive = pathname === item.url
+            const isActive = pathname === item.url || pathname.startsWith(item.url + "/")
 
             return (
               <SidebarMenuItem key={item.title}>
                 <SidebarMenuButton
                   tooltip={item.title}
-                  className={clsx(
-                    isActive
-                      ? "bg-[#A52A2A] text-white font-semibold"
-                      : "hover:bg-[#A52A2A]/80 hover:text-white text-[#800000]",
-                    "duration-150 ease-in-out rounded-md"
-                  )}
                   asChild
+                  className={clsx(
+                    "w-full justify-start gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors",
+                    isActive
+                      ? "bg-gray-900 text-white dark:bg-gray-100 dark:text-gray-900"
+                      : "text-gray-700 hover:bg-gray-200 dark:text-gray-300 dark:hover:bg-gray-800"
+                  )}
                 >
                   <Link href={item.url}>
-                    {item.icon && <item.icon className="size-5" />}
+                    {item.icon && <item.icon className="size-5 shrink-0" />}
                     <span>{item.title}</span>
                   </Link>
                 </SidebarMenuButton>
